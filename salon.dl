@@ -1,0 +1,70 @@
+// Declare database relationships
+
+.decl Customer(name:symbol, hair:symbol,
+               condition:symbol, budget:number)
+               
+.decl Service(name:symbol, price:number,
+              duration:number)
+              
+.decl Qualified(stylist:symbol, service:symbol)
+
+.decl Available(stylist:symbol, time:number)
+
+.decl Recommended(customer:symbol, service:symbol)
+
+.decl Affordable(customer:symbol, service:symbol)
+
+.decl Appointment(customer:symbol, service:symbol,
+                  stylist:symbol, time:number,
+                  price:number)
+                  
+// Customer facts
+
+Customer("Jessica", "Curly", "Dry", 100).
+Customer("Sarah", "Straight", "Damaged", 150).
+Customer("Emily", "Coily", "Healthy", 120).   
+
+// Service facts
+
+Service("Deep Conditioning", 65, 60).
+Service("Protein Treatment", 85, 60).
+Service("Braids", 90, 120).
+
+// Stylist facts
+
+Qualified("Maria", "Deep Conditioning").
+Qualified("Maria", "Protein Treatment").
+Qualified("Jasmine", "Braids").
+
+Available("Maria", 10).
+Available("Maria", 12).
+Available("Jasmine", 14).
+
+// Deductive recommendation rules
+
+Recommended(C, "Deep Conditioning") :-
+    Customer(C, _, "Dry", _).
+
+Recommended(C, "Protein Treatment") :-
+    Customer(C, _, "Damaged", _).
+
+Recommended(C, "Braids") :-
+    Customer(C, "Coily", "Healthy", _).
+
+// Budget constraint
+
+Affordable(C, S) :-
+    Customer(C, _, _, B),
+    Service(S, P, _),
+    P <= B.
+
+// Intelligent appointment matching
+
+Appointment(C, S, Stylist, T, P) :-
+    Recommended(C, S),   
+    Affordable(C, S),
+    Qualified(Stylist, S),
+    Available(Stylist, T),
+    Service(S, P, _).
+    
+.output Appointment
