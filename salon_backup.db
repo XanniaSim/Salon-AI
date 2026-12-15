@@ -1,0 +1,9 @@
+SQLite format 3^@^P^@^A^A^@@  ^@^@^@^A^@^@^@^C^@^@^@^@^@^@^@^@^@^@^@^A^@^@^@^D^@^@^@^@^@^@^@^@^@^@^@^A^@^@^@^@^@^@^@^@^@^$
+        customer_id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL UNIQUE,
+        hair_type TEXT,
+        hair_condition TEXT,
+        budget REAL
+    )1^B^F^WE^_^A^@indexsqlite_autoindex_customers_1customers^C^@^@^@^H^@^@^@^@^M^@^@^@^C^O?^@^O???^@^@^@^@^@^@^@^@^@^@^@$
+^@^@^@^C^O?^O???^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^$
+^C^[    Jessica
