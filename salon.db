@@ -1,0 +1,60 @@
+SQLite format 3^@^P^@^A^A^@@  ^@^@^@^P^@^@^@^M^@^@^@^L^@^@^@^A^@^@^@    ^@^@^@^D^@^@^@^@^@^@^@^@^@^@^@^A^@^@^@^@^@^@^@^@^$
+?^K??^F?^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^$
+    id INTEGER PRIMARY KEY,
+    customer_id INTEGER NOT NULL,
+    stylist_id INTEGER NOT NULL,
+    service_id INTEGER NOT NULL,
+    appointment_date TEXT NOT NULL,
+    start_time TEXT NOT NULL,
+    end_time TEXT NOT NULL,
+    status TEXT DEFAULT 'booked',
+    FOREIGN KEY (customer_id)
+        REFERENCES customers(customer_id),
+    FOREIGN KEY (stylist_id)
+        REFERENCES stylists(id),
+    FOREIGN KEY (service_id)
+        REFERENCES services(id)
+)?E     ^G^W%%^A?Mtableavailabilityavailability
+CREATE TABLE availability (
+    id INTEGER PRIMARY KEY,
+    stylist_id INTEGER NOT NULL,
+    available_date TEXT NOT NULL,
+    start_time TEXT NOT NULL,
+    end_time TEXT NOT NULL,
+    UNIQUE (stylist_id, available_date, start_time),
+    FOREIGN KEY (stylist_id) REFERENCES stylists(id)
+)7
+^F^WK%^A^@indexsqlite_autoindex_availability_1availability^K?^_^G^G^W))^A?ytablequalificationsqualifications^HCREATE TABL$
+    stylist_id INTEGER NOT NULL,
+    service_id INTEGER NOT NULL,
+    PRIMARY KEY (stylist_id, service_id),
+    FOREIGN KEY (stylist_id) REFERENCES stylists(id),
+    FOREIGN KEY (service_id) REFERENCES services(id)
+);^H^F^WO)^A^@indexsqlite_autoindex_qualifications_1qualifications      p^E^G^W^]^]^A?3tablestylistsstylists^FCREATE TABL$
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+)/^F^F^WC^]^A^@indexsqlite_autoindex_stylists_1stylists^G?(^C^G^W^]^]^A?#tableservicesservices^DCREATE TABLE services (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    price REAL NOT NULL,
+    duration INTEGER NOT NULL
+)/^D^F^WC^]^A^@indexsqlite_autoindex_services_1services^E?R^A^G^W^_^_^A?stablecustomerscustomers^BCREATE TABLE customers (
+        customer_id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL UNIQUE,
+        hair_type TEXT,
+        hair_condition TEXT,
+        budget REAL
+    )1^B^F^WE^_^A^@indexsqlite_autoindex_customers_1customers^C^@^@^@^H^@^@^@^@^M^@^@^@^F^O^^@^O???^O?^Oy^O^^@^@^@^@^@^@^$
+^@^@^@^F^O?^@^O???^O???^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@$
+^C^Y^AJanice^D  ^C^W^AEmily^C   ^C^W^ASarah^B
+^C^[    Jessica^M^@^@^@^E^O?^@^O???^O?^O?^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@$
+^@^@^@^E^O?^@^O?^O??^O??^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^$
+^C^Y^ABraids^E^Q^C'^AHair Coloring^D^K^C^[^AHaircut^C^U^C/^AProtein Treatment^B^T^C/    Deep Conditioning^M^@^@^@^C^O?^O?$
+^C^C^@^[Jasmine ^B^C^@^YAshley^H^A^C^@^WMaria
+^@^@^@^C^O?^O???^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^$
+^C^Y^AAshley^B^H^C^W    Maria^M^@^@^@^E^O?^O?????^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@$
+^@^@^@^E^O?^O?????^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^$
+^F^@    !^W^W2026-12-1309:0017:00^[     ^F^@^A!^W^W^C2026-12-1209:0017:00^[^H^F^@^A!^W^W^B2026-12-1209:0017:00^Z^G^F^@  !$
+^@^@^@^U^N%^@^O??^Oc^O^_^N??^NS^O??^OL^O^H^N??^N<^O?^Oy^O5^N??^Ni^N%^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^@^$
+^V^E^A!^W^A^C2026-12-1209:00    ^V^E^A!^W^A^B2026-12-1209:00^H^U^E      !^W^A2026-12-1209:00^G^V^E^A!^W^A^C2026-12-1109:0$
+    
